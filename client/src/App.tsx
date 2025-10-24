@@ -13,6 +13,7 @@ import Grades from "./pages/Grades";
 import Attendance from "./pages/Attendance";
 import Tuitions from "./pages/Tuitions";
 import Reports from "./pages/Reports";
+import Users from "./pages/Users";
 
 function Router() {
   return (
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/attendance" component={Attendance} />
       <Route path="/tuitions" component={Tuitions} />
       <Route path="/reports" component={Reports} />
+      <Route path="/users" component={Users} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

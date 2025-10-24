@@ -21,13 +21,13 @@ import {
 } from "@/components/ui/sidebar";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users, GraduationCap, BookOpen, UserSquare2, FileText, Calendar, CreditCard, BarChart3 } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Users, GraduationCap, BookOpen, UserSquare2, FileText, Calendar, CreditCard, BarChart3, Shield } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
-const menuItems = [
+const baseMenuItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: GraduationCap, label: "Alunos", path: "/students" },
   { icon: Users, label: "Pais/Responsáveis", path: "/parents" },
@@ -37,6 +37,10 @@ const menuItems = [
   { icon: Calendar, label: "Frequência", path: "/attendance" },
   { icon: CreditCard, label: "Financeiro", path: "/tuitions" },
   { icon: BarChart3, label: "Relatórios", path: "/reports" },
+];
+
+const adminOnlyItems = [
+  { icon: Shield, label: "Usuários", path: "/users" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
@@ -122,7 +126,13 @@ function DashboardLayoutContent({
   children,
   setSidebarWidth,
 }: DashboardLayoutContentProps) {
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
+  
+  // Build menu items based on user role
+  const menuItems = user?.role === 'admin' 
+    ? [...baseMenuItems, ...adminOnlyItems]
+    : baseMenuItems;
+  
   const [location, setLocation] = useLocation();
   const { state, toggleSidebar } = useSidebar();
   const isCollapsed = state === "collapsed";
